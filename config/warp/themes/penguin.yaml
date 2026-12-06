@@ -1,0 +1,25 @@
+name: "Penguin"
+accent: "#7aa2f7"
+cursor: "#ff9e64"
+background: "#1a1b26"
+foreground: "#e2e2e3"
+details: darker
+terminal_colors:
+  normal:
+    black: "#15161e"
+    red: "#f7768e"
+    green: "#9ece6a"
+    yellow: "#e0af68"
+    blue: "#7aa2f7"
+    magenta: "#9d7cd8"
+    cyan: "#73daca"
+    white: "#e2e2e3"
+  bright:
+    black: "#565f89"
+    red: "#f7768e"
+    green: "#9ece6a"
+    yellow: "#ff9e64"
+    blue: "#7aa2f7"
+    magenta: "#bb9af7"
+    cyan: "#89ddff"
+    white: "#ffffff"

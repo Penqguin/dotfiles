@@ -7,7 +7,7 @@
 #   curl.exe -fsSL https://raw.githubusercontent.com/Penqguin/dotfiles/main/tools.ps1 | iex
 #
 # Optional env vars when piping to iex:
-#   $env:DOTFILES_WITH_GUI   = "1"   # Also install Windows Terminal, VS Code, JetBrainsMono Nerd Font
+#   $env:DOTFILES_WITH_GUI   = "1"   # Also install Warp Terminal, VS Code, JetBrainsMono Nerd Font
 #   $env:DOTFILES_WITH_DEV   = "1"   # Also install uv, bun, rustup, go, cmake, ninja, node
 #   $env:DOTFILES_TOOLS_ALL  = "1"   # Install core + gui + dev
 #   $env:DOTFILES_TOOLS_ONLY = "nvim,ripgrep,fd"
@@ -147,7 +147,14 @@ if (Should-Install "btop" "core")      { Install-Pkg -Name "btop4win"   -CmdChec
 
 # --- GUI & Fonts (-WithGui / -All) ---
 if (Should-Install "fonts" "gui")      { Install-JetBrainsNerdFont }
-if (Should-Install "terminal" "gui")   { Install-Pkg -Name "Windows Terminal" -CmdCheck "wt"   -WingetId "Microsoft.WindowsTerminal"  -ScoopPkg "" }
+if (Should-Install "warp" "gui") {
+    $warpExe = Join-Path $env:LOCALAPPDATA "Programs\Warp\warp.exe"
+    if ((Get-Command warp -ErrorAction SilentlyContinue) -or (Test-Path $warpExe)) {
+        Write-Ok "Warp Terminal already installed"
+    } else {
+        Install-Pkg -Name "Warp Terminal" -CmdCheck "warp" -WingetId "Warp.Warp" -ScoopPkg ""
+    }
+}
 if (Should-Install "vscode" "gui")     { Install-Pkg -Name "VS Code"          -CmdCheck "code" -WingetId "Microsoft.VisualStudioCode" -ScoopPkg "vscode" }
 
 # --- Dev toolchains (-WithDev / -All) ---

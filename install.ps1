@@ -8,7 +8,7 @@
 #
 # Optional env vars when piping to iex:
 #   $env:DOTFILES_WITH_TOOLS = "1"   # Also run tools.ps1 (git, nvim, rg, fd, fzf, lazygit, gitui, gh, fastfetch, btop)
-#   $env:DOTFILES_WITH_GUI   = "1"   # With tools: also install Windows Terminal, VS Code, Nerd Font
+#   $env:DOTFILES_WITH_GUI   = "1"   # With tools: also install Warp Terminal, VS Code, Nerd Font
 #   $env:DOTFILES_WITH_DEV   = "1"   # With tools: also install uv, bun, rustup, go, cmake, ninja, node
 #   $env:DOTFILES_TOOLS_ALL  = "1"   # Install configs + all tooling
 #   $env:DOTFILES_ONLY       = "nvim,git,powershell"
@@ -214,6 +214,11 @@ if (Should-Install "opencode") {
 if (Should-Install "powershell") {
     Write-Info "Installing PowerShell profile"
     Install-Item (Join-Path $DotfilesDir "shell\Microsoft.PowerShell_profile.ps1") $PROFILE
+}
+
+if (Should-Install "warp") {
+    Write-Info "Installing Warp Penguin theme"
+    Install-Item (Join-Path $DotfilesDir "config\warp\themes\penguin.yaml") (Join-Path $env:APPDATA "warp\Warp\data\themes\penguin.yaml")
 }
 
 if (Should-Install "vscode") {

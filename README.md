@@ -20,7 +20,7 @@ curl -fsSL https://raw.githubusercontent.com/Penqguin/dotfiles/main/install.sh |
 # Core CLI tooling + dotfiles
 $env:DOTFILES_WITH_TOOLS = "1"; irm https://raw.githubusercontent.com/Penqguin/dotfiles/main/install.ps1 | iex
 
-# Everything (core + Windows Terminal, VS Code, Nerd Font + uv, bun, rust, go, cmake, ninja, node) + dotfiles
+# Everything (core + Warp, VS Code, Nerd Font + uv, bun, rust, go, cmake, ninja, node) + dotfiles
 $env:DOTFILES_TOOLS_ALL = "1"; irm https://raw.githubusercontent.com/Penqguin/dotfiles/main/install.ps1 | iex
 ```
 
@@ -90,7 +90,7 @@ $env:DOTFILES_TOOLS_ALL = "1"; irm https://raw.githubusercontent.com/Penqguin/do
 | Group | Flag | Tools |
 | --- | --- | --- |
 | **Core** | *(default)* | `git`, `nvim`, `tmux` + `tpm` (Unix), `ripgrep`, `fd`, `fzf`, `lazygit`, `gitui`, `gh`, `btop`, `fastfetch`, `zsh` + `oh-my-zsh` (Unix), `xclip`/`wl-clipboard` (Linux) |
-| **GUI / Fonts** | `--with-gui` / `-WithGui` | `JetBrainsMono Nerd Font`, `Ghostty` (macOS/Linux), `PengWM` & `macmon` (macOS), `Windows Terminal` & `VS Code` (Windows) |
+| **GUI / Fonts** | `--with-gui` / `-WithGui` | `JetBrainsMono Nerd Font`, `Ghostty` (macOS/Linux), `PengWM` & `macmon` (macOS), `Warp` & `VS Code` (Windows) |
 | **Dev** | `--with-dev` / `-WithDev` | `uv`, `bun`, `rustup`, `go`, `cmake`, `ninja`, `luarocks` (Unix), `node` (Windows) |
 
 ## Included Dotfiles
@@ -100,6 +100,7 @@ $env:DOTFILES_TOOLS_ALL = "1"; irm https://raw.githubusercontent.com/Penqguin/do
 | **Neovim** (LazyVim + penguin theme + tmux navigator + Racket BSL) | `config/nvim/` | `~/.config/nvim` | `~/.config/nvim` | `%LOCALAPPDATA%\nvim` |
 | **tmux** (C-Space / C-a prefix, penguin status bar, TPM auto-install) | `config/tmux/tmux.conf` | `~/.config/tmux/tmux.conf` | `~/.config/tmux/tmux.conf` | WSL |
 | **Ghostty** (config + `penguin` & `ysap` themes) | `config/ghostty/` | `~/.config/ghostty/` | `~/.config/ghostty/` | — |
+| **Warp** (`penguin` theme) | `config/warp/themes/penguin.yaml` | — | — | `%APPDATA%\warp\Warp\data\themes\` |
 | **Shell (Zsh / POSIX)** | `shell/.zshrc`, `.zprofile`, `.zshenv`, `.profile` | `~/` | `~/` | WSL / Git Bash |
 | **PowerShell** | `shell/Microsoft.PowerShell_profile.ps1` | — | — | `$PROFILE` |
 | **Git** | `git/.gitconfig` | `~/.gitconfig` | `~/.gitconfig` | `%USERPROFILE%\.gitconfig` |
