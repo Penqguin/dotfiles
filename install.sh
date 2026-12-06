@@ -5,6 +5,10 @@
 #   curl -fsSL https://raw.githubusercontent.com/Penqguin/dotfiles/main/install.sh | bash
 #
 # Options (via `bash -s -- <flags>` when piping):
+#   --with-tools       Also run tools.sh to install core CLI tooling (nvim, tmux, ripgrep, etc.)
+#   --with-gui         With --with-tools, also install GUI/WM & Nerd Fonts (Ghostty, PengWM, macmon)
+#   --with-dev         With --with-tools, also install dev toolchains (uv, bun, rust, go, cmake, ninja)
+#   --all              Install configs + all tooling (core + gui + dev)
 #   --symlink          Symlink configs into place (default)
 #   --copy             Copy configs instead of symlinking
 #   --only a,b,c       Install only selected modules
@@ -24,6 +28,8 @@ DOTFILES_TARBALL="${DOTFILES_TARBALL:-https://github.com/Penqguin/dotfiles/archi
 DOTFILES_BRANCH="${DOTFILES_BRANCH:-main}"
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/.dotfiles}"
 MODE="symlink"
+WITH_TOOLS="${DOTFILES_WITH_TOOLS:-0}"
+TOOLS_ARGS=()
 ONLY_LIST="${DOTFILES_ONLY:-}"
 SKIP_LIST="${DOTFILES_SKIP:-}"
 DRY_RUN="${DOTFILES_DRY_RUN:-0}"
@@ -36,6 +42,10 @@ usage() {
 Usage: install.sh [OPTIONS]
 
 Options:
+  --with-tools       Install core CLI tooling via tools.sh (nvim, tmux, rg, fd, fzf, ...)
+  --with-gui         With --with-tools, also install Ghostty, Nerd Fonts, macOS PengWM & macmon
+  --with-dev         With --with-tools, also install dev toolchains (uv, bun, rust, go, ...)
+  --all              Install configs + all tooling (core + gui + dev)
   --symlink          Symlink configs from dotfiles dir (default)
   --copy             Copy configs instead of symlinking
   --only a,b,c       Install only the listed comma-separated modules
@@ -52,6 +62,10 @@ EOF
 
 while [ $# -gt 0 ]; do
   case "$1" in
+    --with-tools) WITH_TOOLS=1 ;;
+    --with-gui) WITH_TOOLS=1; TOOLS_ARGS+=("--with-gui") ;;
+    --with-dev) WITH_TOOLS=1; TOOLS_ARGS+=("--with-dev") ;;
+    --all) WITH_TOOLS=1; TOOLS_ARGS+=("--all") ;;
     --symlink) MODE="symlink" ;;
     --copy) MODE="copy" ;;
     --only)
@@ -267,6 +281,18 @@ setup_gitconfig_local() {
 main() {
   info "Detected OS: $OS (mode: $MODE)"
   bootstrap_repo
+
+  if [ "$WITH_TOOLS" -eq 1 ]; then
+    info "Installing main tooling (tools.sh)"
+    if [ "$DRY_RUN" -eq 1 ]; then
+      TOOLS_ARGS+=("--dry-run")
+    fi
+    if [ -f "$DOTFILES_DIR/tools.sh" ]; then
+      bash "$DOTFILES_DIR/tools.sh" ${TOOLS_ARGS[@]+"${TOOLS_ARGS[@]}"}
+    else
+      curl -fsSL "https://raw.githubusercontent.com/Penqguin/dotfiles/${DOTFILES_BRANCH}/tools.sh" | bash -s -- ${TOOLS_ARGS[@]+"${TOOLS_ARGS[@]}"}
+    fi
+  fi
 
   if should_install nvim; then
     info "Installing Neovim config"

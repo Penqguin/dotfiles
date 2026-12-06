@@ -7,17 +7,25 @@
 #   curl.exe -fsSL https://raw.githubusercontent.com/Penqguin/dotfiles/main/install.ps1 | iex
 #
 # Optional env vars when piping to iex:
-#   $env:DOTFILES_ONLY    = "nvim,git,powershell"
-#   $env:DOTFILES_SKIP    = "vscode"
-#   $env:DOTFILES_DRY_RUN = "1"
-#   $env:DOTFILES_SYMLINK = "1"
-#   $env:DOTFILES_DIR     = "$HOME\.dotfiles"
+#   $env:DOTFILES_WITH_TOOLS = "1"   # Also run tools.ps1 (git, nvim, rg, fd, fzf, lazygit, gitui, gh, fastfetch, btop)
+#   $env:DOTFILES_WITH_GUI   = "1"   # With tools: also install Windows Terminal, VS Code, Nerd Font
+#   $env:DOTFILES_WITH_DEV   = "1"   # With tools: also install uv, bun, rustup, go, cmake, ninja, node
+#   $env:DOTFILES_TOOLS_ALL  = "1"   # Install configs + all tooling
+#   $env:DOTFILES_ONLY       = "nvim,git,powershell"
+#   $env:DOTFILES_SKIP       = "vscode"
+#   $env:DOTFILES_DRY_RUN    = "1"
+#   $env:DOTFILES_SYMLINK    = "1"
+#   $env:DOTFILES_DIR        = "$HOME\.dotfiles"
 
 param(
     [string]$DotfilesDir = $(if ($env:DOTFILES_DIR) { $env:DOTFILES_DIR } else { Join-Path $HOME ".dotfiles" }),
     [string]$Branch = $(if ($env:DOTFILES_BRANCH) { $env:DOTFILES_BRANCH } else { "main" }),
     [string]$Only = $(if ($env:DOTFILES_ONLY) { $env:DOTFILES_ONLY } else { "" }),
     [string]$Skip = $(if ($env:DOTFILES_SKIP) { $env:DOTFILES_SKIP } else { "" }),
+    [switch]$WithTools = ($env:DOTFILES_WITH_TOOLS -eq "1" -or $env:DOTFILES_WITH_GUI -eq "1" -or $env:DOTFILES_WITH_DEV -eq "1" -or $env:DOTFILES_TOOLS_ALL -eq "1"),
+    [switch]$WithGui = ($env:DOTFILES_WITH_GUI -eq "1" -or $env:DOTFILES_TOOLS_ALL -eq "1"),
+    [switch]$WithDev = ($env:DOTFILES_WITH_DEV -eq "1" -or $env:DOTFILES_TOOLS_ALL -eq "1"),
+    [switch]$All = ($env:DOTFILES_TOOLS_ALL -eq "1"),
     [switch]$Symlink = ($env:DOTFILES_SYMLINK -eq "1"),
     [switch]$DryRun = ($env:DOTFILES_DRY_RUN -eq "1")
 )
@@ -167,6 +175,20 @@ function Setup-GitConfigLocal {
 
 Write-Info "Windows dotfiles installer"
 Ensure-Repo
+
+if ($WithTools -or $All) {
+    Write-Info "Installing main tooling (tools.ps1)"
+    $toolsScript = Join-Path $DotfilesDir "tools.ps1"
+    if (Test-Path $toolsScript) {
+        $toolParams = @{}
+        if ($WithGui -or $All) { $toolParams["WithGui"] = $true }
+        if ($WithDev -or $All) { $toolParams["WithDev"] = $true }
+        if ($DryRun) { $toolParams["DryRun"] = $true }
+        & $toolsScript @toolParams
+    } else {
+        irm "https://raw.githubusercontent.com/Penqguin/dotfiles/$Branch/tools.ps1" | iex
+    }
+}
 
 if (Should-Install "nvim") {
     Write-Info "Installing Neovim config"
