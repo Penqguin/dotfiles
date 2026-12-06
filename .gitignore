@@ -1,0 +1,17 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.bak
+*.bak.*
+
+# Local secrets & overrides (never commit)
+*.local
+*.local.ps1
+.env
+.env.*
+*token*
+*secret*
+*.pem
+*.key

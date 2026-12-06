@@ -1,0 +1,8 @@
+{
+  "view_type": "Sparkline",
+  "interval": 1000,
+  "ratio_mode": "Scaled",
+  "show_procs": true,
+  "proc_sort": "Mem",
+  "proc_sort_desc": true
+}

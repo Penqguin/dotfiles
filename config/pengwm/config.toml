@@ -1,0 +1,4 @@
+
+gap_outer = 5
+[windows]
+magnify_ratio = 0.9

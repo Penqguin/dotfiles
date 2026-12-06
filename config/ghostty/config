@@ -1,0 +1,37 @@
+# penguin stack — cohesive Ghostty + tmux + nvim + pengwm (Linux-only WM)
+# Theme locked to penguin (#1a1b26) to match nvim colorbuddy + tmux status.
+
+theme = penguin
+macos-titlebar-style = tabs
+
+# Transparency trio (matches nvim transparent bg + tmux #16161e status)
+background-opacity = 0.90
+background-blur = true
+background-blur-radius = 20
+
+# Truecolor (Q7): Ghostty terminfo; tmux uses tmux-256color + Tc/RGB to match
+term = ghostty
+
+# Font (Q5): JetBrainsMono primary; SauceCodePro fallback is installed locally
+# Install JetBrainsMono Nerd Font if missing: brew install --cask font-jetbrains-mono-nerd-font
+font-family = JetBrainsMono Nerd Font
+font-family = SauceCodePro Nerd Font Mono
+font-size = 13
+
+# Clipboard + shell integration (Q8/Q10)
+copy-on-select = true
+shell-integration = zsh
+shell-integration-features = cursor,sudo,title,ssh-env,ssh-terminfo
+
+# Config editing
+keybind = super+,=text:ghostty +edit-config
+
+# tmux prefix is C-Space (Q3) with C-a as secondary.
+# \x00 = C-Space, \x01 = C-a
+# cmd+s -> prefix + s (choose-tree / save-buffer workflow)
+keybind = cmd+s=text:\x00\x73
+# cmd+b -> prefix + z (zoom current pane)
+keybind = cmd+b=text:\x00\x7a
+
+# NOTE (Q6/Q13): no `command = tmux attach ...` here.
+# Per-directory auto-attach lives in ~/.zshrc gated on $GHOSTTY_RESOURCES_DIR.

@@ -1,0 +1,7 @@
+[user]
+	name = Penqguin
+[init]
+	defaultBranch = main
+[include]
+	# Put email, OS credential.helper, signing keys, and machine-local settings here:
+	path = ~/.gitconfig.local
